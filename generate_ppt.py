@@ -229,7 +229,7 @@ def main():
         [
             "Full list of all active (non-deleted) transactions.",
             "Filter bar: Type, Month, Year, Category → Apply filters.",
-            "Summary cards show filtered Income ($96,848), Expenses ($34,542), Net ($62,305).",
+            "Summary cards show Income ($96,848), Expenses ($34,542), Net ($62,305).",
             "Paginated table: Date, Description, Category, Amount, Edit link.",
             "'History' button opens deleted items & audit trail.",
             "Edit page allows update or soft-delete with reason.",
@@ -259,7 +259,7 @@ def main():
         [
             "Advanced analysis with custom date range filters.",
             "Date pickers: Start (Jun 2025) to End (Jun 2026) + category multi-select.",
-            "Summary: Filtered Income ($32,351), Expenses ($10,439), Net Savings ($21,912), Rate 67.73%.",
+            "Summary: Income ($32,351), Expenses ($10,439), Net Savings ($21,912), Rate 67.73%.",
             "Line chart: Net Savings Trend over selected months.",
             "Bar chart: Category Breakdown of expenses.",
             "Top Expense Categories list with progress bars.",

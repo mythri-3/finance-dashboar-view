@@ -11,6 +11,7 @@ from routes.transactions import transactions_bp
 from routes.categories import categories_bp
 from routes.reports import reports_bp
 from routes.auth import auth_bp
+from routes.api import api_bp
 from models.category import Category
 
 
@@ -25,6 +26,7 @@ def create_app():
     app.register_blueprint(transactions_bp)
     app.register_blueprint(categories_bp)
     app.register_blueprint(reports_bp)
+    app.register_blueprint(api_bp)
 
     @app.before_request
     def require_login():
