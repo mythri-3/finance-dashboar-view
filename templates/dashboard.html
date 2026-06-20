@@ -1,0 +1,105 @@
+{% extends 'base.html' %}
+{% block title %}Dashboard | FinanceFlow{% endblock %}
+{% block page_title %}Personal Finance Overview{% endblock %}
+{% block page_description %}A finance dashboard with category spending, monthly trends, and recent activity.{% endblock %}
+{% block page_actions %}
+  <a href="{{ url_for('transactions.add') }}" class="inline-flex items-center rounded-2xl bg-slate-900 px-4 py-3 text-sm font-semibold text-white shadow-lg shadow-slate-900/10 hover:bg-slate-800">
+    <i data-lucide="plus" class="mr-2"></i>Add Transaction
+  </a>
+{% endblock %}
+{% block content %}
+<div class="grid gap-6 xl:grid-cols-[repeat(2,minmax(0,1fr))]">
+  <div class="grid gap-6 sm:grid-cols-2 xl:grid-cols-2">
+    <article class="rounded-3xl bg-white p-6 shadow-sm shadow-slate-200">
+      <p class="text-sm font-medium text-slate-500">Total Income</p>
+      <p class="mt-4 text-3xl font-semibold text-emerald-600">{{ income_total | currency }}</p>
+    </article>
+    <article class="rounded-3xl bg-white p-6 shadow-sm shadow-slate-200">
+      <p class="text-sm font-medium text-slate-500">Total Expenses</p>
+      <p class="mt-4 text-3xl font-semibold text-red-600">{{ expense_total | currency }}</p>
+    </article>
+    <article class="rounded-3xl bg-white p-6 shadow-sm shadow-slate-200">
+      <p class="text-sm font-medium text-slate-500">Net Savings</p>
+      <p class="mt-4 text-3xl font-semibold text-sky-600">{{ net_total | currency }}</p>
+    </article>
+    <article class="rounded-3xl bg-white p-6 shadow-sm shadow-slate-200">
+      <p class="text-sm font-medium text-slate-500">Savings Rate</p>
+      <p class="mt-4 text-3xl font-semibold text-violet-600">{{ savings_rate }}%</p>
+    </article>
+  </div>
+
+  <div class="grid gap-6 xl:grid-cols-2">
+    <section class="rounded-3xl bg-white p-6 shadow-sm shadow-slate-200">
+      <div class="flex items-center justify-between gap-4">
+        <div>
+          <p class="text-sm text-slate-500">Spending by Category</p>
+          <p class="mt-1 text-xs text-slate-500">{{ current_month_label }}</p>
+        </div>
+      </div>
+      <div class="mt-6">
+        <canvas id="categoryChart" height="260"></canvas>
+      </div>
+    </section>
+    <section class="rounded-3xl bg-white p-6 shadow-sm shadow-slate-200">
+      <div class="flex items-center justify-between gap-4">
+        <div>
+          <p class="text-sm text-slate-500">Income vs Expenses</p>
+          <p class="mt-1 text-xs text-slate-500">{{ current_month_label }}</p>
+        </div>
+      </div>
+      <div class="mt-6">
+        <canvas id="trendChart" height="260"></canvas>
+      </div>
+    </section>
+  </div>
+</div>
+
+<section class="mt-6 rounded-3xl bg-white p-6 shadow-sm shadow-slate-200">
+  <div class="flex items-center justify-between">
+    <div>
+      <h2 class="text-xl font-semibold text-slate-900">Recent Transactions</h2>
+      <p class="mt-2 text-sm text-slate-500">Your latest entries are listed below.</p>
+    </div>
+    <a href="{{ url_for('transactions.index') }}" class="text-sm font-medium text-slate-700 hover:text-slate-900">View all</a>
+  </div>
+  <div class="mt-6 overflow-hidden rounded-3xl border border-slate-200">
+    <table class="w-full text-left text-sm text-slate-600">
+      <thead class="bg-slate-50 text-slate-500">
+        <tr>
+          <th class="px-5 py-4">Date</th>
+          <th class="px-5 py-4">Description</th>
+          <th class="px-5 py-4">Category</th>
+          <th class="px-5 py-4">Type</th>
+          <th class="px-5 py-4">Amount</th>
+        </tr>
+      </thead>
+      <tbody class="divide-y divide-slate-200 bg-white">
+        {% for transaction in recent_transactions %}
+          <tr>
+            <td class="px-5 py-4">{{ transaction.date | date_fmt }}</td>
+            <td class="px-5 py-4">{{ transaction.description or '—' }}</td>
+            <td class="px-5 py-4">
+              <span class="inline-flex items-center rounded-full bg-slate-100 px-3 py-1 text-xs font-medium text-slate-700">
+                <i data-lucide="{{ transaction.category.icon or 'tag' }}" class="mr-2 h-3 w-3"></i>
+                {{ transaction.category.name }}
+              </span>
+            </td>
+            <td class="px-5 py-4 capitalize">{{ transaction.type }}</td>
+            <td class="px-5 py-4 font-semibold">{{ transaction.amount | currency }}</td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</section>
+{% endblock %}
+{% block scripts %}
+<script>
+  const chartData = {{ chart_data | safe }};
+  createDoughnutChart('categoryChart', chartData.labels, chartData.values, chartData.colors);
+  createBarChart('trendChart', chartData.months, [
+    { label: 'Income', values: chartData.income, color: '#10B981' },
+    { label: 'Expense', values: chartData.expense, color: '#EF4444' }
+  ]);
+</script>
+{% endblock %}

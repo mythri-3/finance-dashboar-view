@@ -1,0 +1,341 @@
+-- Seed script for finance_dashboard
+-- Categories, transactions, and audit history
+
+TRUNCATE TABLE transaction_audits, transactions, categories RESTART IDENTITY CASCADE;
+
+INSERT INTO categories (name, type, color, icon) VALUES
+  ('Salary', 'income', '#10B981', 'wallet'),
+  ('Freelance', 'income', '#3B82F6', 'briefcase'),
+  ('Investment', 'income', '#8B5CF6', 'trending-up'),
+  ('Other Income', 'income', '#F59E0B', 'gift'),
+  ('Food', 'expense', '#EF4444', 'coffee'),
+  ('Transport', 'expense', '#F97316', 'truck'),
+  ('Housing', 'expense', '#EC4899', 'home'),
+  ('Entertainment', 'expense', '#06B6D4', 'film'),
+  ('Health', 'expense', '#84CC16', 'heart-pulse'),
+  ('Shopping', 'expense', '#A855F7', 'shopping-bag'),
+  ('Utilities', 'expense', '#14B8A6', 'plug'),
+  ('Other', 'expense', '#6B7280', 'layers');
+
+-- Income and expense transactions for the last 24 months
+-- Create a mix of monthly salary, freelance, investment returns, and expenses
+
+INSERT INTO transactions (amount, type, category_id, description, date, created_at, is_deleted, deleted_at, delete_reason) VALUES
+  -- 2024 salaries and income
+  (3200.00, 'income', 1, 'Monthly salary deposit', '2024-01-31', '2024-01-31 09:15:00', false, NULL, NULL),
+  (1200.00, 'expense', 5, 'Groceries and weekly food', '2024-01-03', '2024-01-03 16:10:00', false, NULL, NULL),
+  (75.00, 'expense', 6, 'Gas refill and local commute', '2024-01-05', '2024-01-05 18:22:00', false, NULL, NULL),
+  (650.00, 'expense', 7, 'January rent payment', '2024-01-02', '2024-01-02 10:05:00', false, NULL, NULL),
+  (55.00, 'expense', 8, 'Movie night', '2024-01-10', '2024-01-10 20:30:00', false, NULL, NULL),
+  (98.00, 'expense', 9, 'Prescription refill', '2024-01-12', '2024-01-12 11:50:00', false, NULL, NULL),
+  (59.90, 'expense', 10, 'Seasonal clothing purchase', '2024-01-18', '2024-01-18 14:05:00', false, NULL, NULL),
+  (180.00, 'expense', 11, 'Electricity bill', '2024-01-25', '2024-01-25 12:10:00', false, NULL, NULL),
+  (40.00, 'expense', 12, 'Misc office supplies', '2024-01-20', '2024-01-20 15:45:00', false, NULL, NULL),
+  (450.00, 'income', 2, 'Freelance project payment', '2024-01-19', '2024-01-19 13:40:00', false, NULL, NULL),
+  (35.00, 'income', 3, 'Dividend payment', '2024-01-18', '2024-01-18 09:17:00', false, NULL, NULL),
+
+  -- February 2024
+  (3200.00, 'income', 1, 'Monthly salary deposit', '2024-02-29', '2024-02-29 09:10:00', false, NULL, NULL),
+  (115.00, 'expense', 5, 'Groceries and home cooking', '2024-02-07', '2024-02-07 18:05:00', false, NULL, NULL),
+  (65.00, 'expense', 6, 'Public transport pass', '2024-02-04', '2024-02-04 08:30:00', false, NULL, NULL),
+  (650.00, 'expense', 7, 'February rent payment', '2024-02-01', '2024-02-01 10:12:00', false, NULL, NULL),
+  (28.00, 'expense', 8, 'Concert streaming ticket', '2024-02-09', '2024-02-09 19:10:00', false, NULL, NULL),
+  (42.00, 'expense', 9, 'Medical consultation', '2024-02-16', '2024-02-16 11:55:00', false, NULL, NULL),
+  (115.00, 'expense', 10, 'Winter coat maintenance', '2024-02-20', '2024-02-20 13:30:00', false, NULL, NULL),
+  (170.00, 'expense', 11, 'Gas and water bill', '2024-02-24', '2024-02-24 11:40:00', false, NULL, NULL),
+  (75.00, 'expense', 12, 'Random gift', '2024-02-14', '2024-02-14 15:25:00', false, NULL, NULL),
+  (620.00, 'income', 2, 'Consulting income', '2024-02-18', '2024-02-18 14:20:00', false, NULL, NULL),
+  (58.00, 'income', 3, 'Investment appreciation', '2024-02-25', '2024-02-25 09:05:00', false, NULL, NULL),
+
+  -- March 2024
+  (3200.00, 'income', 1, 'Monthly salary deposit', '2024-03-29', '2024-03-29 09:25:00', false, NULL, NULL),
+  (125.00, 'expense', 5, 'Groceries and produce', '2024-03-06', '2024-03-06 18:12:00', false, NULL, NULL),
+  (80.00, 'expense', 6, 'Ride-share commute', '2024-03-05', '2024-03-05 09:50:00', false, NULL, NULL),
+  (650.00, 'expense', 7, 'March rent payment', '2024-03-01', '2024-03-01 10:08:00', false, NULL, NULL),
+  (18.00, 'expense', 8, 'Online movie rental', '2024-03-12', '2024-03-12 20:10:00', false, NULL, NULL),
+  (65.00, 'expense', 9, 'Dental hygiene kit', '2024-03-15', '2024-03-15 12:10:00', false, NULL, NULL),
+  (140.00, 'expense', 10, 'Clothing return purchase', '2024-03-22', '2024-03-22 14:55:00', false, NULL, NULL),
+  (185.00, 'expense', 11, 'Internet invoice', '2024-03-26', '2024-03-26 11:30:00', false, NULL, NULL),
+  (30.00, 'expense', 12, 'Household sundries', '2024-03-18', '2024-03-18 16:45:00', false, NULL, NULL),
+  (540.00, 'income', 2, 'Freelance support work', '2024-03-23', '2024-03-23 13:15:00', false, NULL, NULL),
+  (83.50, 'income', 3, 'Quarterly dividend', '2024-03-26', '2024-03-26 09:05:00', false, NULL, NULL),
+
+  -- April 2024
+  (3200.00, 'income', 1, 'Monthly salary deposit', '2024-04-30', '2024-04-30 09:18:00', false, NULL, NULL),
+  (135.00, 'expense', 5, 'Family groceries', '2024-04-03', '2024-04-03 17:35:00', false, NULL, NULL),
+  (60.00, 'expense', 6, 'Monthly metro pass', '2024-04-04', '2024-04-04 08:20:00', false, NULL, NULL),
+  (650.00, 'expense', 7, 'April rent payment', '2024-04-01', '2024-04-01 10:20:00', false, NULL, NULL),
+  (26.00, 'expense', 8, 'Concert ticket', '2024-04-10', '2024-04-10 19:50:00', false, NULL, NULL),
+  (54.00, 'expense', 9, 'Eye doctor checkup', '2024-04-14', '2024-04-14 12:35:00', false, NULL, NULL),
+  (220.00, 'expense', 10, 'Home decor', '2024-04-20', '2024-04-20 14:50:00', false, NULL, NULL),
+  (165.00, 'expense', 11, 'Water bill', '2024-04-24', '2024-04-24 11:20:00', false, NULL, NULL),
+  (12.00, 'expense', 12, 'Stationery', '2024-04-17', '2024-04-17 15:55:00', false, NULL, NULL),
+  (520.00, 'income', 2, 'Website design invoice', '2024-04-18', '2024-04-18 13:05:00', false, NULL, NULL),
+  (48.30, 'income', 3, 'Investment interest', '2024-04-29', '2024-04-29 09:03:00', false, NULL, NULL),
+
+  -- May 2024
+  (3200.00, 'income', 1, 'Monthly salary deposit', '2024-05-31', '2024-05-31 09:22:00', false, NULL, NULL),
+  (150.00, 'expense', 5, 'Groceries and dining out', '2024-05-05', '2024-05-05 17:45:00', false, NULL, NULL),
+  (45.00, 'expense', 6, 'Taxi rides', '2024-05-08', '2024-05-08 09:10:00', false, NULL, NULL),
+  (650.00, 'expense', 7, 'May rent payment', '2024-05-01', '2024-05-01 10:18:00', false, NULL, NULL),
+  (38.00, 'expense', 8, 'Museum visit', '2024-05-12', '2024-05-12 16:15:00', false, NULL, NULL),
+  (95.00, 'expense', 9, 'Pharmacy purchase', '2024-05-16', '2024-05-16 12:50:00', false, NULL, NULL),
+  (210.00, 'expense', 10, 'Online shopping', '2024-05-21', '2024-05-21 14:10:00', false, NULL, NULL),
+  (190.00, 'expense', 11, 'Mobile bill', '2024-05-25', '2024-05-25 11:25:00', false, NULL, NULL),
+  (20.00, 'expense', 12, 'Household cleaning', '2024-05-19', '2024-05-19 15:35:00', false, NULL, NULL),
+  (395.00, 'income', 2, 'Freelance article fee', '2024-05-22', '2024-05-22 13:20:00', false, NULL, NULL),
+  (44.10, 'income', 3, 'Stock dividend', '2024-05-27', '2024-05-27 09:10:00', false, NULL, NULL),
+
+  -- June 2024
+  (3200.00, 'income', 1, 'Monthly salary deposit', '2024-06-28', '2024-06-28 09:27:00', false, NULL, NULL),
+  (140.00, 'expense', 5, 'Groceries and meal prep', '2024-06-06', '2024-06-06 17:30:00', false, NULL, NULL),
+  (80.00, 'expense', 6, 'Weekend roadtrip fuel', '2024-06-09', '2024-06-09 10:15:00', false, NULL, NULL),
+  (650.00, 'expense', 7, 'June rent payment', '2024-06-01', '2024-06-01 10:08:00', false, NULL, NULL),
+  (42.00, 'expense', 8, 'Streaming service membership', '2024-06-11', '2024-06-11 20:25:00', false, NULL, NULL),
+  (57.00, 'expense', 9, 'Vaccination visit', '2024-06-14', '2024-06-14 10:55:00', false, NULL, NULL),
+  (135.00, 'expense', 10, 'Summer clothes', '2024-06-20', '2024-06-20 13:45:00', false, NULL, NULL),
+  (155.00, 'expense', 11, 'Electricity bill', '2024-06-26', '2024-06-26 11:15:00', false, NULL, NULL),
+  (18.00, 'expense', 12, 'Small gift', '2024-06-18', '2024-06-18 15:40:00', false, NULL, NULL),
+  (430.00, 'income', 2, 'Design retainer payment', '2024-06-19', '2024-06-19 13:00:00', false, NULL, NULL),
+  (76.20, 'income', 3, 'Mutual fund payout', '2024-06-28', '2024-06-28 09:12:00', false, NULL, NULL),
+
+  -- July 2024
+  (3200.00, 'income', 1, 'Monthly salary deposit', '2024-07-31', '2024-07-31 09:20:00', false, NULL, NULL),
+  (148.00, 'expense', 5, 'Groceries and dining out', '2024-07-05', '2024-07-05 17:50:00', false, NULL, NULL),
+  (90.00, 'expense', 6, 'Ride-sharing commute', '2024-07-08', '2024-07-08 09:20:00', false, NULL, NULL),
+  (650.00, 'expense', 7, 'July rent payment', '2024-07-01', '2024-07-01 10:15:00', false, NULL, NULL),
+  (20.00, 'expense', 8, 'Concert snacks', '2024-07-12', '2024-07-12 20:10:00', false, NULL, NULL),
+  (89.00, 'expense', 9, 'Physiotherapy session', '2024-07-14', '2024-07-14 12:30:00', false, NULL, NULL),
+  (180.00, 'expense', 10, 'New shoes', '2024-07-22', '2024-07-22 14:00:00', false, NULL, NULL),
+  (170.00, 'expense', 11, 'Water + internet bill', '2024-07-25', '2024-07-25 11:35:00', false, NULL, NULL),
+  (25.00, 'expense', 12, 'Pet supplies', '2024-07-18', '2024-07-18 15:10:00', false, NULL, NULL),
+  (505.00, 'income', 2, 'Consulting session income', '2024-07-23', '2024-07-23 13:25:00', false, NULL, NULL),
+  (39.80, 'income', 3, 'Dividend payout', '2024-07-29', '2024-07-29 09:05:00', false, NULL, NULL),
+
+  -- August 2024
+  (3200.00, 'income', 1, 'Monthly salary deposit', '2024-08-30', '2024-08-30 09:20:00', false, NULL, NULL),
+  (155.00, 'expense', 5, 'Groceries and takeout', '2024-08-06', '2024-08-06 18:15:00', false, NULL, NULL),
+  (82.00, 'expense', 6, 'Gas and bus pass', '2024-08-08', '2024-08-08 09:10:00', false, NULL, NULL),
+  (650.00, 'expense', 7, 'August rent payment', '2024-08-01', '2024-08-01 10:12:00', false, NULL, NULL),
+  (35.00, 'expense', 8, 'Theater ticket', '2024-08-12', '2024-08-12 19:25:00', false, NULL, NULL),
+  (62.00, 'expense', 9, 'Doctor co-pay', '2024-08-15', '2024-08-15 12:20:00', false, NULL, NULL),
+  (240.00, 'expense', 10, 'Back-to-school shopping', '2024-08-21', '2024-08-21 13:20:00', false, NULL, NULL),
+  (162.00, 'expense', 11, 'Electricity bill', '2024-08-26', '2024-08-26 11:45:00', false, NULL, NULL),
+  (12.00, 'expense', 12, 'Small craft supplies', '2024-08-19', '2024-08-19 15:20:00', false, NULL, NULL),
+  (470.00, 'income', 2, 'Project milestone payment', '2024-08-24', '2024-08-24 13:30:00', false, NULL, NULL),
+  (53.10, 'income', 3, 'Investment distribution', '2024-08-30', '2024-08-30 09:11:00', false, NULL, NULL),
+
+  -- September 2024
+  (3200.00, 'income', 1, 'Monthly salary deposit', '2024-09-30', '2024-09-30 09:24:00', false, NULL, NULL),
+  (150.00, 'expense', 5, 'Groceries and meals', '2024-09-05', '2024-09-05 17:20:00', false, NULL, NULL),
+  (68.00, 'expense', 6, 'Transit pass refill', '2024-09-08', '2024-09-08 08:40:00', false, NULL, NULL),
+  (650.00, 'expense', 7, 'September rent payment', '2024-09-01', '2024-09-01 10:05:00', false, NULL, NULL),
+  (40.00, 'expense', 8, 'Cinema outing', '2024-09-13', '2024-09-13 20:45:00', false, NULL, NULL),
+  (49.00, 'expense', 9, 'Health vitamins', '2024-09-16', '2024-09-16 12:45:00', false, NULL, NULL),
+  (185.00, 'expense', 10, 'Fall wardrobe purchase', '2024-09-22', '2024-09-22 14:35:00', false, NULL, NULL),
+  (175.00, 'expense', 11, 'Phone bill', '2024-09-25', '2024-09-25 11:31:00', false, NULL, NULL),
+  (28.00, 'expense', 12, 'Gift card purchase', '2024-09-18', '2024-09-18 16:20:00', false, NULL, NULL),
+  (525.00, 'income', 2, 'Freelance support ticket', '2024-09-24', '2024-09-24 13:40:00', false, NULL, NULL),
+  (60.20, 'income', 3, 'Quarterly investment return', '2024-09-30', '2024-09-30 09:17:00', false, NULL, NULL),
+
+  -- October 2024
+  (3200.00, 'income', 1, 'Monthly salary deposit', '2024-10-31', '2024-10-31 09:13:00', false, NULL, NULL),
+  (170.00, 'expense', 5, 'Groceries and takeout', '2024-10-04', '2024-10-04 17:00:00', false, NULL, NULL),
+  (69.00, 'expense', 6, 'Monthly transit card', '2024-10-08', '2024-10-08 08:45:00', false, NULL, NULL),
+  (650.00, 'expense', 7, 'October rent payment', '2024-10-01', '2024-10-01 10:22:00', false, NULL, NULL),
+  (30.00, 'expense', 8, 'Live show ticket', '2024-10-11', '2024-10-11 20:00:00', false, NULL, NULL),
+  (85.00, 'expense', 9, 'Chiropractic appointment', '2024-10-15', '2024-10-15 12:40:00', false, NULL, NULL),
+  (210.00, 'expense', 10, 'Online electronics purchase', '2024-10-21', '2024-10-21 14:15:00', false, NULL, NULL),
+  (192.00, 'expense', 11, 'Utility bill', '2024-10-26', '2024-10-26 11:50:00', false, NULL, NULL),
+  (18.00, 'expense', 12, 'Charity gift', '2024-10-19', '2024-10-19 15:15:00', false, NULL, NULL),
+  (490.00, 'income', 2, 'Freelance editing job', '2024-10-24', '2024-10-24 13:35:00', false, NULL, NULL),
+  (69.00, 'income', 3, 'Dividend payout', '2024-10-30', '2024-10-30 09:20:00', false, NULL, NULL),
+
+  -- November 2024
+  (3200.00, 'income', 1, 'Monthly salary deposit', '2024-11-29', '2024-11-29 09:14:00', false, NULL, NULL),
+  (145.00, 'expense', 5, 'Groceries and meal prep', '2024-11-06', '2024-11-06 17:55:00', false, NULL, NULL),
+  (65.00, 'expense', 6, 'Fuel and transit', '2024-11-09', '2024-11-09 09:15:00', false, NULL, NULL),
+  (650.00, 'expense', 7, 'November rent payment', '2024-11-01', '2024-11-01 10:30:00', false, NULL, NULL),
+  (22.00, 'expense', 8, 'Theater concession', '2024-11-12', '2024-11-12 20:05:00', false, NULL, NULL),
+  (72.00, 'expense', 9, 'Eye care visit', '2024-11-15', '2024-11-15 12:55:00', false, NULL, NULL),
+  (170.00, 'expense', 10, 'Gift shopping', '2024-11-22', '2024-11-22 13:55:00', false, NULL, NULL),
+  (185.00, 'expense', 11, 'Gas and phone bill', '2024-11-26', '2024-11-26 11:40:00', false, NULL, NULL),
+  (20.00, 'expense', 12, 'Office supplies', '2024-11-18', '2024-11-18 15:05:00', false, NULL, NULL),
+  (620.00, 'income', 2, 'Marketing consulting', '2024-11-24', '2024-11-24 13:45:00', false, NULL, NULL),
+  (72.50, 'income', 3, 'Year-end dividend', '2024-11-29', '2024-11-29 09:25:00', false, NULL, NULL),
+
+  -- December 2024
+  (3200.00, 'income', 1, 'Monthly salary deposit', '2024-12-31', '2024-12-31 09:20:00', false, NULL, NULL),
+  (180.00, 'expense', 5, 'Groceries and holiday meals', '2024-12-05', '2024-12-05 18:05:00', false, NULL, NULL),
+  (75.00, 'expense', 6, 'Winter transit card', '2024-12-08', '2024-12-08 09:25:00', false, NULL, NULL),
+  (650.00, 'expense', 7, 'December rent payment', '2024-12-01', '2024-12-01 10:00:00', false, NULL, NULL),
+  (55.00, 'expense', 8, 'Holiday concert', '2024-12-12', '2024-12-12 19:55:00', false, NULL, NULL),
+  (95.00, 'expense', 9, 'Health checkup', '2024-12-15', '2024-12-15 12:05:00', false, NULL, NULL),
+  (225.00, 'expense', 10, 'Seasonal shopping', '2024-12-22', '2024-12-22 14:45:00', false, NULL, NULL),
+  (192.00, 'expense', 11, 'Energy bill', '2024-12-26', '2024-12-26 11:32:00', false, NULL, NULL),
+  (30.00, 'expense', 12, 'Misc gift wrapping', '2024-12-19', '2024-12-19 15:50:00', false, NULL, NULL),
+  (510.00, 'income', 2, 'Freelance holiday campaign', '2024-12-20', '2024-12-20 13:50:00', false, NULL, NULL),
+  (84.30, 'income', 3, 'December investment payout', '2024-12-30', '2024-12-30 09:10:00', false, NULL, NULL),
+
+  -- January 2025
+  (3300.00, 'income', 1, 'Monthly salary deposit', '2025-01-31', '2025-01-31 09:12:00', false, NULL, NULL),
+  (175.00, 'expense', 5, 'Grocery stock-up', '2025-01-05', '2025-01-05 18:10:00', false, NULL, NULL),
+  (78.00, 'expense', 6, 'Taxi commute', '2025-01-09', '2025-01-09 09:18:00', false, NULL, NULL),
+  (650.00, 'expense', 7, 'January rent payment', '2025-01-01', '2025-01-01 10:18:00', false, NULL, NULL),
+  (65.00, 'expense', 8, 'Winter show', '2025-01-13', '2025-01-13 19:45:00', false, NULL, NULL),
+  (45.00, 'expense', 9, 'Prescription refill', '2025-01-16', '2025-01-16 12:48:00', false, NULL, NULL),
+  (175.00, 'expense', 10, 'Gym wear', '2025-01-22', '2025-01-22 14:38:00', false, NULL, NULL),
+  (198.00, 'expense', 11, 'Utility bill', '2025-01-27', '2025-01-27 11:22:00', false, NULL, NULL),
+  (22.00, 'expense', 12, 'Pet food', '2025-01-19', '2025-01-19 15:48:00', false, NULL, NULL),
+  (545.00, 'income', 2, 'Freelance landing page', '2025-01-23', '2025-01-23 13:42:00', false, NULL, NULL),
+  (82.60, 'income', 3, 'Investment interest', '2025-01-30', '2025-01-30 09:19:00', false, NULL, NULL),
+
+  -- February 2025
+  (3300.00, 'income', 1, 'Monthly salary deposit', '2025-02-28', '2025-02-28 09:09:00', false, NULL, NULL),
+  (155.00, 'expense', 5, 'Groceries and delivery', '2025-02-06', '2025-02-06 18:05:00', false, NULL, NULL),
+  (68.00, 'expense', 6, 'Transit refill', '2025-02-10', '2025-02-10 09:05:00', false, NULL, NULL),
+  (650.00, 'expense', 7, 'February rent payment', '2025-02-01', '2025-02-01 10:10:00', false, NULL, NULL),
+  (29.00, 'expense', 8, 'Virtual concert', '2025-02-13', '2025-02-13 19:55:00', false, NULL, NULL),
+  (52.00, 'expense', 9, 'Doctor visit', '2025-02-17', '2025-02-17 12:35:00', false, NULL, NULL),
+  (140.00, 'expense', 10, 'Gift purchase', '2025-02-22', '2025-02-22 14:10:00', false, NULL, NULL),
+  (178.00, 'expense', 11, 'Water bill', '2025-02-25', '2025-02-25 11:30:00', false, NULL, NULL),
+  (18.00, 'expense', 12, 'Stationery refill', '2025-02-18', '2025-02-18 15:55:00', false, NULL, NULL),
+  (470.00, 'income', 2, 'Freelance marketing work', '2025-02-21', '2025-02-21 13:30:00', false, NULL, NULL),
+  (51.50, 'income', 3, 'Investment return', '2025-02-28', '2025-02-28 09:23:00', false, NULL, NULL),
+
+  -- March 2025
+  (3300.00, 'income', 1, 'Monthly salary deposit', '2025-03-31', '2025-03-31 09:14:00', false, NULL, NULL),
+  (140.00, 'expense', 5, 'Groceries and brunch', '2025-03-05', '2025-03-05 17:40:00', false, NULL, NULL),
+  (75.00, 'expense', 6, 'Fuel for weekend drive', '2025-03-09', '2025-03-09 09:12:00', false, NULL, NULL),
+  (650.00, 'expense', 7, 'March rent payment', '2025-03-01', '2025-03-01 10:17:00', false, NULL, NULL),
+  (36.00, 'expense', 8, 'Art exhibit ticket', '2025-03-13', '2025-03-13 20:00:00', false, NULL, NULL),
+  (63.00, 'expense', 9, 'Health supplements', '2025-03-16', '2025-03-16 12:45:00', false, NULL, NULL),
+  (225.00, 'expense', 10, 'Tech accessory', '2025-03-22', '2025-03-22 14:25:00', false, NULL, NULL),
+  (188.00, 'expense', 11, 'Internet invoice', '2025-03-26', '2025-03-26 11:43:00', false, NULL, NULL),
+  (24.00, 'expense', 12, 'Office snacks', '2025-03-18', '2025-03-18 15:22:00', false, NULL, NULL),
+  (480.00, 'income', 2, 'Freelance design session', '2025-03-23', '2025-03-23 13:45:00', false, NULL, NULL),
+  (84.90, 'income', 3, 'Quarterly dividend', '2025-03-31', '2025-03-31 09:18:00', false, NULL, NULL),
+
+  -- April 2025
+  (3300.00, 'income', 1, 'Monthly salary deposit', '2025-04-30', '2025-04-30 09:19:00', false, NULL, NULL),
+  (145.00, 'expense', 5, 'Grocery shopping', '2025-04-05', '2025-04-05 18:20:00', false, NULL, NULL),
+  (65.00, 'expense', 6, 'Train pass', '2025-04-08', '2025-04-08 08:45:00', false, NULL, NULL),
+  (650.00, 'expense', 7, 'April rent payment', '2025-04-01', '2025-04-01 10:13:00', false, NULL, NULL),
+  (33.00, 'expense', 8, 'Outdoor concert', '2025-04-12', '2025-04-12 19:20:00', false, NULL, NULL),
+  (55.00, 'expense', 9, 'Therapy session', '2025-04-16', '2025-04-16 12:32:00', false, NULL, NULL),
+  (160.00, 'expense', 10, 'Home improvement', '2025-04-22', '2025-04-22 14:12:00', false, NULL, NULL),
+  (170.00, 'expense', 11, 'Electricity bill', '2025-04-26', '2025-04-26 11:38:00', false, NULL, NULL),
+  (27.00, 'expense', 12, 'Misc supplies', '2025-04-18', '2025-04-18 15:45:00', false, NULL, NULL),
+  (515.00, 'income', 2, 'UX review fee', '2025-04-24', '2025-04-24 13:50:00', false, NULL, NULL),
+  (52.40, 'income', 3, 'Investment payout', '2025-04-30', '2025-04-30 09:21:00', false, NULL, NULL),
+
+  -- May 2025
+  (3300.00, 'income', 1, 'Monthly salary deposit', '2025-05-31', '2025-05-31 09:21:00', false, NULL, NULL),
+  (165.00, 'expense', 5, 'Groceries and weekend meals', '2025-05-06', '2025-05-06 18:18:00', false, NULL, NULL),
+  (70.00, 'expense', 6, 'Fuel and transit', '2025-05-10', '2025-05-10 09:30:00', false, NULL, NULL),
+  (650.00, 'expense', 7, 'May rent payment', '2025-05-01', '2025-05-01 10:21:00', false, NULL, NULL),
+  (40.00, 'expense', 8, 'Movie night', '2025-05-13', '2025-05-13 20:00:00', false, NULL, NULL),
+  (90.00, 'expense', 9, 'Dental cleaning', '2025-05-17', '2025-05-17 12:37:00', false, NULL, NULL),
+  (210.00, 'expense', 10, 'Summer accessories', '2025-05-23', '2025-05-23 14:22:00', false, NULL, NULL),
+  (178.00, 'expense', 11, 'Utility bill', '2025-05-27', '2025-05-27 11:41:00', false, NULL, NULL),
+  (19.00, 'expense', 12, 'Gifts and small items', '2025-05-19', '2025-05-19 15:51:00', false, NULL, NULL),
+  (460.00, 'income', 2, 'Freelance branding fee', '2025-05-24', '2025-05-24 13:55:00', false, NULL, NULL),
+  (56.00, 'income', 3, 'Stock dividend', '2025-05-31', '2025-05-31 09:22:00', false, NULL, NULL),
+
+  -- June 2025
+  (3300.00, 'income', 1, 'Monthly salary deposit', '2025-06-30', '2025-06-30 09:17:00', false, NULL, NULL),
+  (170.00, 'expense', 5, 'Groceries and dinner out', '2025-06-07', '2025-06-07 18:17:00', false, NULL, NULL),
+  (82.00, 'expense', 6, 'Ride-share commute', '2025-06-10', '2025-06-10 09:22:00', false, NULL, NULL),
+  (650.00, 'expense', 7, 'June rent payment', '2025-06-01', '2025-06-01 10:16:00', false, NULL, NULL),
+  (45.00, 'expense', 8, 'Live music ticket', '2025-06-14', '2025-06-14 20:00:00', false, NULL, NULL),
+  (68.00, 'expense', 9, 'Routine checkup', '2025-06-18', '2025-06-18 12:42:00', false, NULL, NULL),
+  (225.00, 'expense', 10, 'Fitness gear', '2025-06-22', '2025-06-22 14:28:00', false, NULL, NULL),
+  (195.00, 'expense', 11, 'Internet bill', '2025-06-26', '2025-06-26 11:39:00', false, NULL, NULL),
+  (21.00, 'expense', 12, 'Misc household items', '2025-06-19', '2025-06-19 15:53:00', false, NULL, NULL),
+  (480.00, 'income', 2, 'Design audit payment', '2025-06-24', '2025-06-24 13:58:00', false, NULL, NULL),
+  (58.70, 'income', 3, 'Investment interest', '2025-06-30', '2025-06-30 09:18:00', false, NULL, NULL),
+
+  -- July 2025
+  (3300.00, 'income', 1, 'Monthly salary deposit', '2025-07-31', '2025-07-31 09:25:00', false, NULL, NULL),
+  (160.00, 'expense', 5, 'Groceries and weekend meals', '2025-07-06', '2025-07-06 18:10:00', false, NULL, NULL),
+  (74.00, 'expense', 6, 'Monthly travel pass', '2025-07-09', '2025-07-09 09:25:00', false, NULL, NULL),
+  (650.00, 'expense', 7, 'July rent payment', '2025-07-01', '2025-07-01 10:21:00', false, NULL, NULL),
+  (26.00, 'expense', 8, 'Summer evening event', '2025-07-13', '2025-07-13 20:10:00', false, NULL, NULL),
+  (70.00, 'expense', 9, 'Health checkup', '2025-07-17', '2025-07-17 12:40:00', false, NULL, NULL),
+  (235.00, 'expense', 10, 'Clothes shopping', '2025-07-23', '2025-07-23 14:30:00', false, NULL, NULL),
+  (183.00, 'expense', 11, 'Utility bill', '2025-07-27', '2025-07-27 11:30:00', false, NULL, NULL),
+  (30.00, 'expense', 12, 'Stationery', '2025-07-19', '2025-07-19 15:45:00', false, NULL, NULL),
+  (520.00, 'income', 2, 'Freelance product copy', '2025-07-24', '2025-07-24 14:00:00', false, NULL, NULL),
+  (63.10, 'income', 3, 'Dividend payment', '2025-07-31', '2025-07-31 09:28:00', false, NULL, NULL),
+
+  -- August 2025
+  (3300.00, 'income', 1, 'Monthly salary deposit', '2025-08-29', '2025-08-29 09:27:00', false, NULL, NULL),
+  (180.00, 'expense', 5, 'Groceries and meal out', '2025-08-06', '2025-08-06 17:55:00', false, NULL, NULL),
+  (82.00, 'expense', 6, 'Transit pass', '2025-08-09', '2025-08-09 09:20:00', false, NULL, NULL),
+  (650.00, 'expense', 7, 'August rent payment', '2025-08-01', '2025-08-01 10:14:00', false, NULL, NULL),
+  (44.00, 'expense', 8, 'Sport event', '2025-08-13', '2025-08-13 20:20:00', false, NULL, NULL),
+  (55.00, 'expense', 9, 'Dental checkup', '2025-08-17', '2025-08-17 12:47:00', false, NULL, NULL),
+  (225.00, 'expense', 10, 'Back-to-school shopping', '2025-08-23', '2025-08-23 14:35:00', false, NULL, NULL),
+  (175.00, 'expense', 11, 'Electricity bill', '2025-08-27', '2025-08-27 11:42:00', false, NULL, NULL),
+  (28.00, 'expense', 12, 'Home essentials', '2025-08-20', '2025-08-20 15:58:00', false, NULL, NULL),
+  (560.00, 'income', 2, 'Freelance campaign work', '2025-08-24', '2025-08-24 14:05:00', false, NULL, NULL),
+  (73.40, 'income', 3, 'Investment dividend', '2025-08-29', '2025-08-29 09:24:00', false, NULL, NULL),
+
+  -- September 2025
+  (3300.00, 'income', 1, 'Monthly salary deposit', '2025-09-30', '2025-09-30 09:15:00', false, NULL, NULL),
+  (170.00, 'expense', 5, 'Groceries and meal prep', '2025-09-06', '2025-09-06 17:45:00', false, NULL, NULL),
+  (73.00, 'expense', 6, 'Fuel and transit', '2025-09-09', '2025-09-09 09:25:00', false, NULL, NULL),
+  (650.00, 'expense', 7, 'September rent payment', '2025-09-01', '2025-09-01 10:16:00', false, NULL, NULL),
+  (32.00, 'expense', 8, 'Museum pass', '2025-09-14', '2025-09-14 19:30:00', false, NULL, NULL),
+  (68.00, 'expense', 9, 'Optometrist exam', '2025-09-18', '2025-09-18 12:50:00', false, NULL, NULL),
+  (210.00, 'expense', 10, 'Fall fashion purchase', '2025-09-24', '2025-09-24 14:40:00', false, NULL, NULL),
+  (180.00, 'expense', 11, 'Mobile bill', '2025-09-27', '2025-09-27 11:44:00', false, NULL, NULL),
+  (25.00, 'expense', 12, 'Gift wrapping', '2025-09-19', '2025-09-19 15:35:00', false, NULL, NULL),
+  (535.00, 'income', 2, 'Freelance technical writing', '2025-09-24', '2025-09-24 14:10:00', false, NULL, NULL),
+  (74.80, 'income', 3, 'Investment return', '2025-09-30', '2025-09-30 09:29:00', false, NULL, NULL),
+
+  -- October 2025
+  (3300.00, 'income', 1, 'Monthly salary deposit', '2025-10-31', '2025-10-31 09:16:00', false, NULL, NULL),
+  (185.00, 'expense', 5, 'Grocery stock-up', '2025-10-06', '2025-10-06 17:55:00', false, NULL, NULL),
+  (78.00, 'expense', 6, 'Monthly commute fare', '2025-10-09', '2025-10-09 09:30:00', false, NULL, NULL),
+  (650.00, 'expense', 7, 'October rent payment', '2025-10-01', '2025-10-01 10:17:00', false, NULL, NULL),
+  (38.00, 'expense', 8, 'Live performance', '2025-10-13', '2025-10-13 19:45:00', false, NULL, NULL),
+  (92.00, 'expense', 9, 'Health tests', '2025-10-18', '2025-10-18 12:55:00', false, NULL, NULL),
+  (235.00, 'expense', 10, 'Shopping spree', '2025-10-24', '2025-10-24 14:45:00', false, NULL, NULL),
+  (190.00, 'expense', 11, 'Utilities bill', '2025-10-28', '2025-10-28 11:48:00', false, NULL, NULL),
+  (26.00, 'expense', 12, 'Wrapping paper', '2025-10-20', '2025-10-20 15:30:00', false, NULL, NULL),
+  (490.00, 'income', 2, 'Freelance editing work', '2025-10-25', '2025-10-25 14:15:00', false, NULL, NULL),
+  (75.30, 'income', 3, 'Dividend payout', '2025-10-31', '2025-10-31 09:26:00', false, NULL, NULL),
+
+  -- November 2025
+  (3300.00, 'income', 1, 'Monthly salary deposit', '2025-11-29', '2025-11-29 09:23:00', false, NULL, NULL),
+  (165.00, 'expense', 5, 'Groceries and meal prep', '2025-11-07', '2025-11-07 17:30:00', false, NULL, NULL),
+  (68.00, 'expense', 6, 'Transit and fuel', '2025-11-10', '2025-11-10 09:20:00', false, NULL, NULL),
+  (650.00, 'expense', 7, 'November rent payment', '2025-11-01', '2025-11-01 10:22:00', false, NULL, NULL),
+  (30.00, 'expense', 8, 'Cinema snack', '2025-11-12', '2025-11-12 20:05:00', false, NULL, NULL),
+  (58.00, 'expense', 9, 'Medical supplies', '2025-11-16', '2025-11-16 12:50:00', false, NULL, NULL),
+  (190.00, 'expense', 10, 'Gift purchase', '2025-11-23', '2025-11-23 14:48:00', false, NULL, NULL),
+  (178.00, 'expense', 11, 'Utility bills', '2025-11-27', '2025-11-27 11:50:00', false, NULL, NULL),
+  (24.00, 'expense', 12, 'Office supplies', '2025-11-19', '2025-11-19 15:40:00', false, NULL, NULL),
+  (570.00, 'income', 2, 'Freelance campaign deliverable', '2025-11-25', '2025-11-25 14:20:00', false, NULL, NULL),
+  (78.50, 'income', 3, 'Year-end dividend', '2025-11-29', '2025-11-29 09:22:00', false, NULL, NULL),
+
+  -- December 2025
+  (3300.00, 'income', 1, 'Monthly salary deposit', '2025-12-31', '2025-12-31 09:29:00', false, NULL, NULL),
+  (190.00, 'expense', 5, 'Holiday groceries', '2025-12-05', '2025-12-05 17:45:00', false, NULL, NULL),
+  (75.00, 'expense', 6, 'Transit pass', '2025-12-09', '2025-12-09 09:15:00', false, NULL, NULL),
+  (650.00, 'expense', 7, 'December rent payment', '2025-12-01', '2025-12-01 10:19:00', false, NULL, NULL),
+  (60.00, 'expense', 8, 'Holiday show ticket', '2025-12-12', '2025-12-12 19:50:00', false, NULL, NULL),
+  (85.00, 'expense', 9, 'Medical appointment', '2025-12-16', '2025-12-16 12:58:00', false, NULL, NULL),
+  (245.00, 'expense', 10, 'Gift shopping', '2025-12-22', '2025-12-22 14:50:00', false, NULL, NULL),
+  (198.00, 'expense', 11, 'Gas bill', '2025-12-26', '2025-12-26 11:58:00', false, NULL, NULL),
+  (38.00, 'expense', 12, 'Party supplies', '2025-12-19', '2025-12-19 15:35:00', false, NULL, NULL),
+  (585.00, 'income', 2, 'Holiday freelance package', '2025-12-20', '2025-12-20 14:25:00', false, NULL, NULL),
+  (88.10, 'income', 3, 'Investment payout', '2025-12-30', '2025-12-30 09:24:00', false, NULL, NULL);
+
+-- Soft-delete example transaction and audit row
+INSERT INTO transactions (amount, type, category_id, description, date, created_at, is_deleted, deleted_at, delete_reason)
+VALUES (120.00, 'expense', 5, 'Returned grocery purchase', '2025-10-15', '2025-10-15 15:00:00', true, '2025-10-18 11:00:00', 'Mistaken purchase');
+
+INSERT INTO transaction_audits (transaction_id, action, reason, changes, created_at)
+VALUES (LASTVAL(), 'deleted', 'Mistaken purchase', NULL, '2025-10-18 11:00:00');

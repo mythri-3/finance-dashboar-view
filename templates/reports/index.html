@@ -1,0 +1,236 @@
+{% extends 'base.html' %}
+{% block title %}Reports | FinanceFlow{% endblock %}
+{% block page_title %}Reports{% endblock %}
+{% block page_description %}Review trends, category breakdowns, and year-to-date performance.{% endblock %}
+{% block content %}
+<div class="space-y-6">
+  <section class="rounded-3xl bg-white p-6 shadow-sm shadow-slate-200 max-w-full w-full">
+    <form id="reportsFilters" method="get" class="grid gap-4 sm:grid-cols-2 xl:grid-cols-4 items-end w-full">
+      <div>
+        <label class="block text-sm font-medium text-slate-600">Start</label>
+        <input id="filterStart" name="start" type="date" value="{{ start }}" class="mt-2 w-full rounded-2xl border border-slate-200 bg-white px-4 py-3 text-sm text-slate-900" />
+      </div>
+      <div>
+        <label class="block text-sm font-medium text-slate-600">End</label>
+        <input id="filterEnd" name="end" type="date" value="{{ end }}" class="mt-2 w-full rounded-2xl border border-slate-200 bg-white px-4 py-3 text-sm text-slate-900" />
+      </div>
+      <div class="xl:col-span-1 xl:self-end">
+        <label class="block text-sm font-medium text-slate-600">Categories</label>
+        <div class="relative mt-2">
+          <input type="hidden" id="filterCategories" name="categories" value="{% if selected_categories %}{{ selected_categories|join(',') }}{% else %}all{% endif %}" />
+          <button type="button" id="categoriesToggle" class="w-full rounded-2xl border border-slate-200 bg-white px-4 py-3 text-left text-sm text-slate-900 flex items-center justify-between">
+            <span id="categoriesLabel">{% if not selected_categories %}All categories{% else %}{{ selected_categories|length }} selected{% endif %}</span>
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 text-slate-500" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+          </button>
+          <div id="categoriesMenu" class="hidden absolute z-20 mt-2 w-full rounded-2xl border border-slate-200 bg-white shadow-lg">
+            <div class="max-h-56 overflow-auto p-2">
+              <label class="flex cursor-pointer items-center gap-2 rounded-xl px-3 py-2 hover:bg-slate-50">
+                <input type="checkbox" class="cat-checkbox" value="all" {% if not selected_categories %}checked{% endif %} />
+                <span class="text-sm text-slate-700">All categories</span>
+              </label>
+              {% for c in categories %}
+                <label class="flex cursor-pointer items-center gap-2 rounded-xl px-3 py-2 hover:bg-slate-50">
+                  <input type="checkbox" class="cat-checkbox" value="{{ c.id }}" {% if c.id in selected_categories %}checked{% endif %} />
+                  <span class="text-sm text-slate-700">{{ c.name }}</span>
+                </label>
+              {% endfor %}
+            </div>
+            <div class="flex items-center justify-between border-t px-3 py-2">
+              <button type="button" id="categoriesClear" class="text-sm text-slate-600 hover:text-slate-900">Clear</button>
+              <button type="button" id="categoriesDone" class="rounded-2xl bg-slate-900 px-4 py-2 text-sm font-semibold text-white hover:bg-slate-800">Done</button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="flex items-end justify-center xl:justify-start">
+        <button type="submit" class="h-14 rounded-2xl bg-slate-900 px-6 py-3 text-sm font-semibold text-white hover:bg-slate-800">Apply filters</button>
+      </div>
+    </form>
+  </section>
+
+  <section class="grid gap-6 lg:grid-cols-3">
+    <article class="rounded-3xl bg-white p-6 shadow-sm shadow-slate-200">
+      <p class="text-sm text-slate-500">Filtered income</p>
+      <p class="mt-4 text-3xl font-semibold text-emerald-600">{{ summary.income | currency }}</p>
+    </article>
+    <article class="rounded-3xl bg-white p-6 shadow-sm shadow-slate-200">
+      <p class="text-sm text-slate-500">Filtered expenses</p>
+      <p class="mt-4 text-3xl font-semibold text-red-600">{{ summary.expense | currency }}</p>
+    </article>
+    <article class="rounded-3xl bg-white p-6 shadow-sm shadow-slate-200">
+      <p class="text-sm text-slate-500">Net savings</p>
+      <p class="mt-4 text-3xl font-semibold text-slate-900">{{ summary.net | currency }}</p>
+      <p class="mt-2 text-sm text-slate-500">Savings rate {{ summary.rate }}%</p>
+    </article>
+  </section>
+
+  <section class="rounded-3xl bg-white p-6 shadow-sm shadow-slate-200">
+    <div class="grid gap-6 xl:grid-cols-3">
+      <div>
+        <h2 class="text-xl font-semibold text-slate-900">Net Savings Trend</h2>
+        <p class="mt-2 text-sm text-slate-500">Trend for the selected date range.</p>
+        <div class="mt-6 h-80">
+          <canvas id="netTrendChart" class="h-full w-full"></canvas>
+        </div>
+      </div>
+      <div>
+        <h2 class="text-xl font-semibold text-slate-900">Income vs Expenses</h2>
+        <p class="mt-2 text-sm text-slate-500">Monthly income and expenses for the selected filters.</p>
+        <div class="mt-6 h-80">
+          <canvas id="incomeExpenseChart" class="h-full w-full"></canvas>
+        </div>
+      </div>
+      <div>
+        <h2 class="text-xl font-semibold text-slate-900">Category Breakdown</h2>
+        <p class="mt-2 text-sm text-slate-500">Expense categories for the selected period.</p>
+        <div class="mt-6 h-80">
+          <canvas id="categoryBreakdownChart" class="h-full w-full"></canvas>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="rounded-3xl bg-white p-6 shadow-sm shadow-slate-200">
+    <h2 class="text-xl font-semibold text-slate-900">High Spending Months</h2>
+    <div class="mt-6 space-y-4">
+      {% for month_data in high_spending_months %}
+        <div>
+          <div class="flex items-center justify-between gap-4">
+            <p class="font-medium text-slate-900">{{ month_data.month.strftime('%b %Y') }}</p>
+            <p class="text-sm font-semibold text-slate-700">{{ month_data.total | currency }}</p>
+          </div>
+          <div class="mt-3 h-3 overflow-hidden rounded-full bg-slate-100">
+            <div class="h-full rounded-full bg-slate-900" style="width: {{ (month_data.total / (summary.expense or 1)) * 100 if summary.expense else 0 }}%"></div>
+          </div>
+        </div>
+      {% else %}
+        <p class="text-sm text-slate-500">No high spending months found for this period.</p>
+      {% endfor %}
+    </div>
+  </section>
+
+  <section class="rounded-3xl bg-white p-6 shadow-sm shadow-slate-200">
+    <h2 class="text-xl font-semibold text-slate-900">Forecast</h2>
+    <p class="mt-2 text-sm text-slate-500">Projected financial insights based on your spending patterns.</p>
+    <div class="mt-6 grid gap-6 sm:grid-cols-3">
+      <article class="rounded-3xl bg-slate-50 p-6">
+        <p class="text-sm text-slate-500">Average daily net</p>
+        <p class="mt-3 text-2xl font-semibold text-slate-900">{{ forecast.avg_daily_net | round(2) | currency }}</p>
+      </article>
+      <article class="rounded-3xl bg-slate-50 p-6">
+        <p class="text-sm text-slate-500">Days remaining this month</p>
+        <p class="mt-3 text-2xl font-semibold text-slate-900">{{ forecast.days_remaining }}</p>
+      </article>
+      <article class="rounded-3xl bg-slate-50 p-6">
+        <p class="text-sm text-slate-500">Estimated month-end savings</p>
+        <p class="mt-3 text-2xl font-semibold text-slate-900">{{ forecast.estimated_month_end_net | round(2) | currency }}</p>
+      </article>
+    </div>
+  </section>
+</div>
+{% endblock %}
+{% block scripts %}
+<script>
+  let netChart = null;
+  let incomeExpenseChart = null;
+  let breakdownChart = null;
+
+  const initialTrend = {{ trend | safe }};
+  const initialBreakdown = {{ breakdown | safe }};
+
+  function renderInitialCharts() {
+    if (netChart) netChart.destroy();
+    if (incomeExpenseChart) incomeExpenseChart.destroy();
+    if (breakdownChart) breakdownChart.destroy();
+    netChart = createLineChart('netTrendChart', initialTrend.labels, initialTrend.net, '#6366F1');
+    incomeExpenseChart = createBarChart('incomeExpenseChart', initialTrend.labels, [
+      { label: 'Income', values: initialTrend.income, color: '#22C55E' },
+      { label: 'Expenses', values: initialTrend.expense, color: '#EF4444' }
+    ]);
+    breakdownChart = createBarChart('categoryBreakdownChart', initialBreakdown.labels, [{ label: 'Expenses', values: initialBreakdown.values, color: '#EF4444' }], initialBreakdown.colors);
+  }
+
+  function setupCategoryDropdown() {
+    const toggle = document.getElementById('categoriesToggle');
+    const menu = document.getElementById('categoriesMenu');
+    const hidden = document.getElementById('filterCategories');
+    const label = document.getElementById('categoriesLabel');
+    const checkboxes = Array.from(document.querySelectorAll('.cat-checkbox'));
+    if (!toggle || !menu || !hidden || !label || !checkboxes.length) return;
+
+    const allCheckbox = checkboxes.find(cb => cb.value === 'all');
+    const categoryCheckboxes = checkboxes.filter(cb => cb.value !== 'all');
+
+    function updateState() {
+      const selected = categoryCheckboxes.filter(cb => cb.checked).map(cb => cb.value);
+      if (allCheckbox && allCheckbox.checked) {
+        hidden.value = 'all';
+        label.textContent = 'All categories';
+        categoryCheckboxes.forEach(cb => cb.checked = false);
+        return;
+      }
+
+      if (!selected.length) {
+        hidden.value = 'all';
+        label.textContent = 'All categories';
+        if (allCheckbox) allCheckbox.checked = true;
+        return;
+      }
+
+      hidden.value = selected.join(',');
+      label.textContent = `${selected.length} selected`;
+      if (allCheckbox) allCheckbox.checked = false;
+    }
+
+    allCheckbox?.addEventListener('change', () => {
+      if (allCheckbox.checked) {
+        categoryCheckboxes.forEach(cb => cb.checked = false);
+      }
+      updateState();
+    });
+
+    categoryCheckboxes.forEach(cb => {
+      cb.addEventListener('change', () => {
+        if (cb.checked && allCheckbox) {
+          allCheckbox.checked = false;
+        }
+        updateState();
+      });
+      cb.addEventListener('click', e => e.stopPropagation());
+    });
+
+    checkboxes.forEach(cb => cb.addEventListener('click', e => e.stopPropagation()));
+
+    menu.addEventListener('click', e => e.stopPropagation());
+    toggle.addEventListener('click', e => {
+      e.stopPropagation();
+      menu.classList.toggle('hidden');
+    });
+
+    document.getElementById('categoriesClear').addEventListener('click', e => {
+      e.stopPropagation();
+      categoryCheckboxes.forEach(cb => cb.checked = false);
+      if (allCheckbox) allCheckbox.checked = true;
+      updateState();
+    });
+
+    document.getElementById('categoriesDone').addEventListener('click', e => {
+      e.stopPropagation();
+      menu.classList.add('hidden');
+    });
+
+    document.addEventListener('click', e => {
+      if (!menu.contains(e.target) && !toggle.contains(e.target)) {
+        menu.classList.add('hidden');
+      }
+    });
+
+    updateState();
+  }
+
+  document.addEventListener('DOMContentLoaded', () => {
+    renderInitialCharts();
+    setupCategoryDropdown();
+  });
+</script>
+{% endblock %}
